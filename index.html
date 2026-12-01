@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><span class="mark-dot"></span></span>
+    <span class="brand-text">
+      <strong>TOKEN LAUNCH RADAR</strong>
+      <small>Pre-token protocols, ranked by what their launch would be worth</small>
+    </span>
+  </div>
+  <div class="topmeta">
+    <span class="topmeta-item">Snapshot <b id="m-asof">—</b></span>
+    <span class="topmeta-item">Source <b>DefiLlama protocols API</b></span>
+    <span class="topmeta-item">Model <b id="m-model">—</b></span>
+  </div>
+</header>
+
+<main id="view-board">
+  <section class="kpis" aria-label="Radar summary">
+    <div class="kpi"><span class="kpi-label">Protocols scanned</span><span class="kpi-value" id="k-scanned">—</span><span class="kpi-sub">every DefiLlama protocol at $5M+ TVL</span></div>
+    <div class="kpi"><span class="kpi-label">Launches ranked</span><span class="kpi-value" id="k-board">—</span><span class="kpi-sub">pre-token, not a wrapped or exchange product</span></div>
+    <div class="kpi"><span class="kpi-label">Watchlist covered</span><span class="kpi-value" id="k-watch">—</span><span class="kpi-sub">the $50M+ floor list, every name on the board</span></div>
+    <div class="kpi"><span class="kpi-label">Combined implied value</span><span class="kpi-value" id="k-total">—</span><span class="kpi-sub">if every ranked protocol launched at its priced value</span></div>
+    <div class="kpi"><span class="kpi-label">Market multiple</span><span class="kpi-value" id="k-mult">—</span><span class="kpi-sub">median market cap / TVL of live tokens</span></div>
+  </section>
+
+  <section class="method" aria-label="How the radar prices a launch">
+    <span class="method-title">HOW A LAUNCH IS PRICED</span>
+    <span class="formula">
+      <span class="f-term">TVL</span><span class="f-op">×</span>
+      <span class="f-term">category multiple</span><span class="f-op">×</span>
+      <span class="f-term">7-day growth</span><span class="f-op">×</span>
+      <span class="f-term">seasoning</span><span class="f-op">=</span>
+      <span class="f-term f-result">implied value</span>
+    </span>
+    <span class="method-note">The category multiple is the median market-cap / TVL of live protocols in the same category, read from this snapshot — no name is priced by hand. The growth term counts one week inside a −50% to +80% band, so a single wild week cannot carry a price. Click any row for the full breakdown and its farm plan.</span>
+  </section>
+
+  <section class="toolbar" aria-label="Board controls">
+    <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="f-q" type="search" placeholder="Search protocol or slug…" autocomplete="off"></label>
+    <label class="ctl"><span>Category</span><select id="f-cat"></select></label>
+    <label class="ctl"><span>Chain</span><select id="f-chain"></select></label>
+    <label class="ctl"><span>Sort</span><select id="f-sort">
+      <option value="rank">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day growth</option>
+      <option value="readiness">Readiness</option>
+      <option value="age">Time without a token</option>
+    </select></label>
+    <label class="toggle"><input id="f-watch" type="checkbox"><span class="toggle-track" aria-hidden="true"></span>Watchlist only</label>
+    <span class="count" id="f-count"></span>
+  </section>
+
+  <section class="boardwrap">
+    <table class="board" id="board-table">
+      <thead><tr>
+        <th class="c-rank">#</th>
+        <th class="c-name">Protocol</th>
+        <th class="c-cat">Category</th>
+        <th class="c-chains">Chains</th>
+        <th class="c-num sortable" data-sort="tvl">TVL</th>
+        <th class="c-num sortable" data-sort="change">7d</th>
+        <th class="c-num sortable" data-sort="age">No token for</th>
+        <th class="c-num">Multiple</th>
+        <th class="c-num sortable" data-sort="rank">Implied value</th>
+        <th class="c-ready sortable" data-sort="readiness">Readiness</th>
+      </tr></thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <p class="empty" id="board-empty" hidden>No protocol matches those filters. Loosen one and the radar picks it up again.</p>
+  </section>
+
+  <footer class="foot">
+    <p><b>Reading the board.</b> Implied value is this entry's own claim: what a launch would be worth if the protocol's record stayed as the snapshot has it. It is not a prediction that a token comes. Protocols whose token already trades are never ranked — they are the evidence the multiples are priced from. Wrapped, staked, bridged and exchange products of live tokens are set aside for the same reason.</p>
+  </footer>
+</main>
+
+<main id="view-detail" hidden></main>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
